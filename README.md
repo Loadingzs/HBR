@@ -59,7 +59,7 @@ Execute cada exercício separadamente; interrompa o anterior com `Ctrl+C`.
 python -m uvicorn HBR.aula25.main:app_web --reload
 ```
 
-Esse diretório de execução é necessário porque o caminho do template está definido como `HBR/aula25/paginas`. O código atual fornece a página inicial; não há rota de cálculo implementada no back-end.
+A calculadora implementa soma, subtração, multiplicação e divisão em `POST /calcular`, com mensagens para entradas inválidas e divisão por zero. O caminho do template é relativo ao arquivo Python. Para execução a partir da raiz do clone e testes HTTP, veja [a documentação da calculadora](aula25/README.md).
 
 **Login com MySQL:** a partir da raiz de `HBR/`:
 
@@ -79,6 +79,8 @@ python -m uvicorn aula26.main:app_web --reload
 Importe `aula26/db.sql` no MySQL e ajuste a conexão em `aula26/main.py`. O acesso será em <http://localhost:8000>.
 
 ## Limites atuais e próximos passos
+
+Os itens sobre ausência de dependências e testes abaixo se referem aos demais exercícios; a calculadora já possui instruções, dependências e testes próprios.
 
 - `aula26/` inclui apenas `aluno.html`; as outras páginas referenciadas precisam ser adicionadas para completar o fluxo.
 - Os exercícios usam credenciais e chaves de sessão definidas no código. São exemplos de estudo; autenticação e configuração precisam evoluir antes de um uso real.
