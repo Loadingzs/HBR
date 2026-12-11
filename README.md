@@ -41,7 +41,20 @@ python main.py
 
 Acesse <http://localhost:5000>. Para o exercício local, o login demonstrativo definido em `main.py` é `admin` / `1234`.
 
-Cadastre um pet e confira a listagem. Os registros ficam na lista `PETS` e são perdidos quando o processo reinicia.
+Cadastre um pet e confira a listagem. Os registros ficam na lista `PETS` e são perdidos quando o processo reinicia. O nome é obrigatório também no servidor; se estiver vazio ou contiver apenas espaços, o formulário mostra o erro e preserva os demais campos.
+
+## Testes do cadastro de pets
+
+Com Flask instalado, execute a partir da raiz de `HBR/`:
+
+```bash
+python -m unittest discover -s tests -p "test_*.py" -v
+```
+
+Os sete testes HTTP usam sessões e registros sintéticos, sem servidor externo ou banco.
+Verificam nome ausente/vazio/em branco, preservação e escape dos valores após erro,
+cadastros válidos com campos opcionais, correção do formulário e bloqueio sem sessão.
+A aplicação de teste e a lista `PETS` ficam isoladas dos dados de uma instância em uso.
 
 ## Executar os exercícios FastAPI
 
@@ -84,7 +97,7 @@ Os itens sobre ausência de dependências e testes abaixo se referem aos demais 
 
 - `aula26/` inclui apenas `aluno.html`; as outras páginas referenciadas precisam ser adicionadas para completar o fluxo.
 - Os exercícios usam credenciais e chaves de sessão definidas no código. São exemplos de estudo; autenticação e configuração precisam evoluir antes de um uso real.
-- Ainda não há arquivo de dependências nem suíte de testes automatizados.
+- Ainda não há arquivo de dependências. A suíte atual cobre o cadastro de pets; os exercícios FastAPI e a integração MySQL ainda precisam de testes.
 
 Este repositório registra a evolução dos estudos; cada pasta tem seu próprio ponto de entrada.
 

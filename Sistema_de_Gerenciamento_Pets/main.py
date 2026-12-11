@@ -55,11 +55,15 @@ def register():
             "endereco": request.form.get("endereco", "").strip(),
         }
 
+        if not pet["nome"]:
+            return render_template("register.html", pet=pet,
+                                   erro="Informe o nome do pet."), 400
+
         PETS.append(pet)
         flash("Pet cadastrado com sucesso!")
         return redirect(url_for("pets"))
 
-    return render_template("register.html")
+    return render_template("register.html", pet={})
 
 
 @app.route("/pets")
